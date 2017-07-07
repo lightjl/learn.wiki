@@ -1,390 +1,390 @@
-#- 一、税登（登记）
-##- 纳税人基本信息表
-###- 表名：HX_DJ.DJ_NSRXX
-###- 关键字段
+# 一、税登（登记）
+## 纳税人基本信息表
+### 表名：HX_DJ.DJ_NSRXX
+### 关键字段
 ``` sql
-DJXH --纳税人在核心征管内部的唯一标识
+DJXH 纳税人在核心征管内部的唯一标识
 NSRSBH,SHXYDM, 
-DJRQ, --登记日期
-DJZCLX_DM, --登记注册类型代码(个人独资及合伙企业)
-HY_DM, --行业代码
-ZGSWSKFJ_DM, --主管税务所（科、分局）代码
-ZGSWJ_DM, --主管税务局代码
-SSGLY_DM,--税收管理员代码
-DM_QX_SWRYSF --税务人员身份代码表
+DJRQ, 登记日期
+DJZCLX_DM, 登记注册类型代码(个人独资及合伙企业)
+HY_DM, 行业代码
+ZGSWSKFJ_DM, 主管税务所（科、分局）代码
+ZGSWJ_DM, 主管税务局代码
+SSGLY_DM,税收管理员代码
+DM_QX_SWRYSF 税务人员身份代码表
 
-DJZCLX_DM, --登记注册类型代码(个人独资及合伙企业)
--- 4开头的是个体
-cyrs, -- 不太准，A取企业所得税年度申报企业基本信息表 104 
---SB_QYSDSNDSB_QYJBXXB CYRS
--- B，申报主表 SB_SDS_JMHD_YJND QYCYRS_QNPJRS
+DJZCLX_DM, 登记注册类型代码(个人独资及合伙企业)
+ 4开头的是个体
+cyrs,  不太准，A取企业所得税年度申报企业基本信息表 104 
+SB_QYSDSNDSB_QYJBXXB CYRS
+ B，申报主表 SB_SDS_JMHD_YJND QYCYRS_QNPJRS
 
 --连接税收管理员
 select SWRY_DM, RYSFMC from hx_qx.DM_QX_SWRYSF 
 where ZSFBZ = 'Y'
 
 nvl(ZGSWSKFJ_DM, ZGSWJ_DM) like '14414%'
-nvl(shxydm, nsrsbh) nsrsbh -- 纳税人识别号
+nvl(shxydm, nsrsbh) nsrsbh  纳税人识别号
 ```
 
-###- 通用条件
+### 通用条件
 ``` sql
 WHERE YXBZ = 'Y'
-AND KZZTDJLX_DM < '1140'--课征主体登记类型代码
+AND KZZTDJLX_DM < '1140'课征主体登记类型代码
 AND NSRMC NOT LIKE '%车购税%'
---AND NSRZT_DM = '03' --状态‘正常’
---跨区财产税主体标志=’N‘
+AND NSRZT_DM = '03' 状态‘正常’
+跨区财产税主体标志=’N‘
 ```
-##- 税登其他常用表
+## 税登其他常用表
 
 ``` sql
-SELECT * FROM HX_DJ.DJ_NSRXX_KZ --纳税信息扩展表
-SELECT * FROM HX_DJ.DJ_TZFXX --投资方信息（合伙人投资情况）
-SELECT * FROM HX_DJ.DJ_ZJGXX --总机构信息
-SELECT * FROM HX_DJ.DJ_FZJGXX --分支机构信息（分店情况）
-SELECT * FROM HX_DJ.DJ_BGDJMX;--变更登记明细
-SELECT * FROM HX_DJ.DJ_NSRZTBGXXB;--纳税人状态变更信息表
+SELECT * FROM HX_DJ.DJ_NSRXX_KZ 纳税信息扩展表
+SELECT * FROM HX_DJ.DJ_TZFXX 投资方信息（合伙人投资情况）
+SELECT * FROM HX_DJ.DJ_ZJGXX 总机构信息
+SELECT * FROM HX_DJ.DJ_FZJGXX 分支机构信息（分店情况）
+SELECT * FROM HX_DJ.DJ_BGDJMX;变更登记明细
+SELECT * FROM HX_DJ.DJ_NSRZTBGXXB;纳税人状态变更信息表
 ```
 
-#- 二、认定
-##- 税（费）种认定信息表
-###- 表名：HX_RD.RD_SFZRDXXB
-###- 关键字段
+# 二、认定
+## 税（费）种认定信息表
+### 表名：HX_RD.RD_SFZRDXXB
+### 关键字段
 ``` sql
-ZSXM_DM,--征收项目代码
-ZSPM_DM,--征收品目代码
-RDYXQQ,--认定有效期起
-RDYXQZ,--认定有效期止
-SBQX_DM,--申报期限代码
-NSQX_DM,--纳税期限代码
+ZSXM_DM,征收项目代码
+ZSPM_DM,征收品目代码
+RDYXQQ,认定有效期起
+RDYXQZ,认定有效期止
+SBQX_DM,申报期限代码
+NSQX_DM,纳税期限代码
 YXBZ
 ```
 
-###- 通用条件
+### 通用条件
 ``` sql
-WHERE RDYXQQ < TO_DATE(‘2017-01-01’, ‘YYYY-MM-DD’) 
-AND RDYXQZ >= TO_DATE(‘2016-01-01’, ‘YYYY-MM-DD’)
+WHERE RDYXQQ < TO_DATE(‘20170101’, ‘YYYYMMDD’) 
+AND RDYXQZ >= TO_DATE(‘20160101’, ‘YYYYMMDD’)
 AND ZSXM_DM = ‘10101’ 
-AND NVL(YXBZ,‘Y’)=‘Y‘--有效标志
+AND NVL(YXBZ,‘Y’)=‘Y‘有效标志
 ```
 
-##- 纳税人资格信息结果表
-###- 表名：HX_RD.RD_NSRZGXX_JGB 
-###- 关键字段
+## 纳税人资格信息结果表
+### 表名：HX_RD.RD_NSRZGXX_JGB 
+### 关键字段
 ```
-NSRZGLX_DM#--纳税人资格类型代码
-SJZZRQ --数据中止日期
+NSRZGLX_DM#纳税人资格类型代码
+SJZZRQ 数据中止日期
 ```
-###- 一般纳税人资格通用条件
+### 一般纳税人资格通用条件
 ``` sql
-WHERE YXQQ < TO_DATE(‘2017-01-01’, ‘YYYY-MM-DD’) 
-AND SJZZRQ >= TO_DATE(‘2016-01-01’, ‘YYYY-MM-DD’) 
-AND NSRZGLX_DM IN (‘201’,‘202’,‘203’) -- 一般纳税人
--- 404 出口退税企业
+WHERE YXQQ < TO_DATE(‘20170101’, ‘YYYYMMDD’) 
+AND SJZZRQ >= TO_DATE(‘20160101’, ‘YYYYMMDD’) 
+AND NSRZGLX_DM IN (‘201’,‘202’,‘203’)  一般纳税人
+ 404 出口退税企业
 AND NVL(ZFBZ_1,‘N’)=’N‘
 ```
 
-#- 三、申报
-##- 常用数据表
-###- 申报表
-####- 表名：HX_SB.SB_SBB
-####- 关键字段：
+# 三、申报
+## 常用数据表
+### 申报表
+#### 表名：HX_SB.SB_SBB
+#### 关键字段：
 ```
-SKSSQQ,--税款所属期起
-SKSSQZ,--税款所属期止
-YZPZZL_DM, --应征凭证种类代码
-YBTSE, --应补(退)税额（一般不用，比如一般纳税人，关联回）
+SKSSQQ,税款所属期起
+SKSSQZ,税款所属期止
+YZPZZL_DM, 应征凭证种类代码
+YBTSE, 应补(退)税额（一般不用，比如一般纳税人，关联回）
 
-GZLX_DM_1 --更正类型
+GZLX_DM_1 更正类型
 select * 
 from hx_dm_qg.dm_sb_GZLX
---一般是('1', '5') （4可能只有1条）
+一般是('1', '5') （4可能只有1条）
 ```
 
-####- 通用查询条件
+#### 通用查询条件
 ```
-WHERE SKSSQQ = TO_DATE('2017-01-01', 'YYYY-MM-DD') 
-AND SKSSQZ = TO_DATE('2017-01-31', 'YYYY-MM-DD') 
+WHERE SKSSQQ = TO_DATE('20170101', 'YYYYMMDD') 
+AND SKSSQZ = TO_DATE('20170131', 'YYYYMMDD') 
 AND nvl(ZFBZ_1,’N’) = 'N' 
 AND GZLX_DM_1 IN ('1', '4', '5') 
 AND YZPZZL_DM = ‘BDA0610606’;
 ```
-###- 申报信息
-####- 表名：HX_SB.SB_SBXX
-####- 关键字段：
-#####- 除了SB_SBB中的字段外，还有
-####- 通用查询条件
+### 申报信息
+#### 表名：HX_SB.SB_SBXX
+#### 关键字段：
+##### 除了SB_SBB中的字段外，还有
+#### 通用查询条件
 ``` sql
-WHERE SKSSQQ = TO_DATE(‘2017-01-01’, ‘YYYY-MM-DD’) 
-AND SKSSQZ = TO_DATE(‘2017-01-31’, ‘YYYY-MM-DD’) 
+WHERE SKSSQQ = TO_DATE(‘20170101’, ‘YYYYMMDD’) 
+AND SKSSQZ = TO_DATE(‘20170131’, ‘YYYYMMDD’) 
 AND nvl(ZFBZ_1,’N’) = ‘N’ 
 AND GZLX_DM_1 IN (‘1’, ‘4’, ‘5’) 
 AND YZPZZL_DM = ‘BDA0610606’;
 ```
 
-###- 预缴税款信息
-####- HX_SB.SB_YJSKXX
-###- 征前减免
-####- HX_SB.SB_ZQJM
-##- 常用语句
+### 预缴税款信息
+#### HX_SB.SB_YJSKXX
+### 征前减免
+#### HX_SB.SB_ZQJM
+## 常用语句
 ``` sql
 select * 
 from hx_sb.sb_sbb a, 
 hx_sb.sb_zzs_ybnsr b
 where a.sbuuid = b.sbuuid 
 and a.zfbz_1 <> 'Y' 
-and a.gzlx_dm_1 in ('1','4','5') --更正类型代码
+and a.gzlx_dm_1 in ('1','4','5') 更正类型代码
 and a.skssqq = 
 and a.skssqz = 
 and a.djxh =
 ```
 
-##- 应申报统计
-###- 表名：HX_SB. SB_YSBTJ
-###- 关键字段：
+## 应申报统计
+### 表名：HX_SB. SB_YSBTJ
+### 关键字段：
 
-#####ZSXM_DM,--征收项目代码
-#####ZSPM_DM,--征收品目代码
-#####ND, --年度
-#####YF, --月份
-#####--不是属期而是申报期
+#####ZSXM_DM,征收项目代码
+#####ZSPM_DM,征收品目代码
+#####ND, 年度
+#####YF, 月份
+#####不是属期而是申报期
 
-##- 增值税常用申报表
-###- 增值税一般纳税人适用申报表
+## 增值税常用申报表
+### 增值税一般纳税人适用申报表
 
 ``` sql
 SELECT * FROM HX_SB.SB_ZZS_YBNSR
---销售额，1578行（一）（二）（三）（四）1列3列
---应纳税额取24应纳税额合计
+销售额，1578行（一）（二）（三）（四）1列3列
+应纳税额取24应纳税额合计
 ```
 
-###- 增值税一般纳税人附表
+### 增值税一般纳税人附表
 
 ``` sql
 SELECT * FROM HX_SB.SB_ZZS_YBNSR_FB*;
 ```
 
-####- 增值税一般纳税人适用申报表附列资料一（本期销售情况明细）
+#### 增值税一般纳税人适用申报表附列资料一（本期销售情况明细）
 
 ``` sql
 SELECT * FROM HX_SB.SB_ZZS_YBNSR_FB1_BQXSQKMX;
 ```
 
-####- 增值税一般纳税人适用申报表附列资料二（本期进项税额明细）
+#### 增值税一般纳税人适用申报表附列资料二（本期进项税额明细）
 
 ``` sql
 SELECT * FROM HX_SB.SB_ZZS_YBNSR_FB2_BQJXSEMX;
 ```
 
-###- 增值税纳税申报表（小规模纳税人适用）–查账征收
+### 增值税纳税申报表（小规模纳税人适用）–查账征收
 
 ``` sql
 SELECT * FROM HX_SB.SB_ZZS_XGM;
 ```
 
-###- 增值税小规模附表
+### 增值税小规模附表
 
 #####SELECT * FROM HX_SB.SB_ZZS_XGM_FB_*;
 
-###- 批扣清册
+### 批扣清册
 
 ``` sql
 SELECT * FROM HX_SB.SB_PKQC;
 ```
 
-##- 所得税常用申报表
-###- 中华人民共和国企业所得税年度纳税申报表
+## 所得税常用申报表
+### 中华人民共和国企业所得税年度纳税申报表
 
 ``` sql
 SELECT * FROM HX_SB.SB_SDS_JMCZ_14ND_QYSDSNDNSSBZB;
 ```
 
-###- 所得减免明细表
+### 所得减免明细表
 
 `HX_SB.SB_SDS_JMCZ_14ND_SDJMYHMXB;`
 
-###- 居民企业（查账征收）企业所得税月（季）度申报
+### 居民企业（查账征收）企业所得税月（季）度申报
 
 ``` sql
 SELECT * FROM HX_SB.SB_SDS_JMCZ_YJD;
 ```
-###- 居民企业所得税查账征收月季度申报减免所得税额明细表
+### 居民企业所得税查账征收月季度申报减免所得税额明细表
 
 ``` sql
 SELECT * FROM HX_SB.SB_SDS_JMCZ_YJD_JMSDSEMXB;
 ``` 
-###- 居民企业（核定征收）企业所得税月（季）度及年度纳税申报
+### 居民企业（核定征收）企业所得税月（季）度及年度纳税申报
 
 ``` sql
 SELECT * FROM HX_SB.SB_SDS_JMHD_YJND;
 ``` 
-###- 财务报表类
+### 财务报表类
 
 ``` sql
 SELECT * FROM HX_SB.SB_CWBB_*;
 ``` 
-###- 非居民据实申报
+### 非居民据实申报
 
 ``` sql
 SELECT * FROM HX_SB.SB_FJMJSSB_15ND_*;
 ``` 
-###- 关联企业报告表
+### 关联企业报告表
 
 ``` sql
 SELECT * FROM HX_SB.SB_FJMJSSB_15ND_*;
 ``` 
-###- 企业所得税扣缴报告表
+### 企业所得税扣缴报告表
 
 ``` sql
 SELECT * FROM HX_SB.SB_KJ_QYSDS;
 ``` 
-##- 消费税常用申报表
-###- 消费税纳税申报表
+## 消费税常用申报表
+### 消费税纳税申报表
 
 ``` sql
 SELECT * FROM HX_SB.SB_XFS;
 SELECT * FROM HX_SB.SB_XFS_ZB;
 ``` 
 
-###- 消费税纳税申报表_子表
+### 消费税纳税申报表_子表
 
 ``` sql
 SELECT * FROM HX_SB.SB_XFS_ZB;
 ``` 
-###- 消费税附表
+### 消费税附表
 
 ``` sql
 SELECT * FROM HX_SB.SB_XFS_FB*;
 ``` 
-##- 车购税税常用申报表
-###- 车购税车辆档案信息
+## 车购税税常用申报表
+### 车购税车辆档案信息
 
 ``` sql
 SELECT * FROM HX_SB.SB_CGS_CLDAXX;
 ``` 
-###- 车辆购置税纳税申报表
+### 车辆购置税纳税申报表
 
 ``` sql
 SELECT * FROM HX_SB.SB_CGS_SBBXBLSB;
 ``` 
-###- 车辆购置税完税证明
+### 车辆购置税完税证明
 
 ``` sql
 SELECT * FROM HX_SB.SB_CGS_CLGZSWSZM;
 ``` 
-##- 财务类常用申报表
-###- 资料报送采集表
+## 财务类常用申报表
+### 资料报送采集表
 
 ``` sql
 SELECT * FROM HX_SB.SB_ZLBSCJB;
 ``` 
-#####--注意该表的ZFBZ_1只有Y和NULL
+#####注意该表的ZFBZ_1只有Y和NULL
 
-###- 利润表（适用执行小企业会计制度的企业）
+### 利润表（适用执行小企业会计制度的企业）
 
 ``` sql
 SELECT * FROM HX_SB.SB_CWBB_XQYKJZZ_LRB;
 ``` 
-###- 现金流量表（适用执行小企业会计制度的企业）
+### 现金流量表（适用执行小企业会计制度的企业）
 
 ``` sql
 SELECT * FROM HX_SB.SB_CWBB_XQYKJZZ_XJLLB;
 ``` 
-###- 资产负债表（适用执行小企业会计制度的企业）
+### 资产负债表（适用执行小企业会计制度的企业）
 
 ``` sql
 SELECT * FROM HX_SB.SB_CWBB_XQYKJZZ_ZCFZB;
 ``` 
-#- 四、征收
-##- 常用数据表
-###- 纳税人应缴税费
-###- 完税证
-####- HX_ZS.ZS_WSZ
-###- 税收缴款书
-####- 表名：HX_ZS.ZS_JKS
-####- 关键字段
+# 四、征收
+## 常用数据表
+### 纳税人应缴税费
+### 完税证
+#### HX_ZS.ZS_WSZ
+### 税收缴款书
+#### 表名：HX_ZS.ZS_JKS
+#### 关键字段
 
 ``` 
-ZSXM_DM,--征收项目代码
-SBFS_DM,--申报方式代码
-SKZL_DM,--税款种类代码
-SKSX_DM,--税款属性代码
-JSYJ, --计税依据
-SJJE, --实缴金额
+ZSXM_DM,征收项目代码
+SBFS_DM,申报方式代码
+SKZL_DM,税款种类代码
+SKSX_DM,税款属性代码
+JSYJ, 计税依据
+SJJE, 实缴金额
 ``` 
-####- 通用条件
+#### 通用条件
 
 ``` sql
-WHERE RKRQ >= TO_DATE(‘2016-01-01’, ‘YYYY-MM-DD’) 
-AND RKRQ < TO_DATE(‘2017-01-01’, ‘YYYY-MM-DD’) 
---AND SKSX_DM <> ‘0601‘ --剔除海关代征 
-AND TZLX_DM IN (’1’, ‘4’), --调账类型代码
+WHERE RKRQ >= TO_DATE(‘20160101’, ‘YYYYMMDD’) 
+AND RKRQ < TO_DATE(‘20170101’, ‘YYYYMMDD’) 
+AND SKSX_DM <> ‘0601‘ 剔除海关代征 
+AND TZLX_DM IN (’1’, ‘4’), 调账类型代码
 ``` 
 
-###- 应抵退信息表
-###- 收入退还书
-####- 表名： HX_ZS.ZS_SRTHS
-####- 关键字段
+### 应抵退信息表
+### 收入退还书
+#### 表名： HX_ZS.ZS_SRTHS
+#### 关键字段
 
-`SE, --税额`
+`SE, 税额`
 
-####- 通用条件
+#### 通用条件
 
 ``` sql
-WHERE THRQ_1 >= TO_DATE(‘2016-01-01’, ‘YYYY-MM-DD’) 
-AND THRQ_1 < TO_DATE(‘2017-01-01’, ‘YYYY-MM-DD’) 
---AND TTSJLX_DM <> ‘01‘ --剔除出口退税 
-AND TZLX_DM IN (’1’, ‘4’); --调账类型代码
+WHERE THRQ_1 >= TO_DATE(‘20160101’, ‘YYYYMMDD’) 
+AND THRQ_1 < TO_DATE(‘20170101’, ‘YYYYMMDD’) 
+AND TTSJLX_DM <> ‘01‘ 剔除出口退税 
+AND TZLX_DM IN (’1’, ‘4’); 调账类型代码
 ``` 
 
-###- 定期定额核定结果表
-##- 常用语句
-###- 查询单户或者固定名单（净入库）
+### 定期定额核定结果表
+## 常用语句
+### 查询单户或者固定名单（净入库）
 
 ``` sql
 select sum(se) se 
 from (
 select sjje(ybtse) se 
 from hx_zs.zs_jks(hx_zs.zs_yjsf) 
-where tzlx_dm in ('1', '4') --未被调账;调账后产生的新税款 
+where tzlx_dm in ('1', '4') 未被调账;调账后产生的新税款 
 and rkrq >= 
 and rkrq <= 
 union all 
-select -se 
-from hx_zs.ZS_SRTHS --收入退还书 
+select se 
+from hx_zs.ZS_SRTHS 收入退还书 
 where tzlx_dm in ('1', '4') 
-and ttsjlx_dm <> '01' --剔除出口退税 
+and ttsjlx_dm <> '01' 剔除出口退税 
 and thrq_1 >= 
 and thrq_1 <=
 )
 ``` 
-###- 查询全局（全口径入库）
+### 查询全局（全口径入库）
 
 ``` sql
 select sum(a.sjje) qbsr 
 from HX_zs.zs_jks a, 
 HX_ZS.ZS_WSZ wsz 
-where WSZ.TZLX_DM IN (1, 4) --未被调账;调账后产生的新税款
+where WSZ.TZLX_DM IN (1, 4) 未被调账;调账后产生的新税款
 AND WSZ.DJXH = b.DJXH 
-AND WSZ.HZSPUUID = a.SPUUID --汇总税票UUID, 税票UUID
+AND WSZ.HZSPUUID = a.SPUUID 汇总税票UUID, 税票UUID
 AND a.TZLX_DM IN (1, 4) 
-AND a.HZJKSBZ = 'Y' --汇总缴款书标志
+AND a.HZJKSBZ = 'Y' 汇总缴款书标志
 and a.rkrq between trunc(rq, 'yyyy') 
-and trunc(rq - 1, 'dd') 
+and trunc(rq  1, 'dd') 
 and a.sksx_dm <> '0601'
 union all
-select sum(a.sjje) qbsr --实缴金额
+select sum(a.sjje) qbsr 实缴金额
 from HX_zs.zs_jks a 
 where a.tzlx_dm in ('1', '4') 
-and a.HZJKSBZ = 'N' --汇总缴款书标志
+and a.HZJKSBZ = 'N' 汇总缴款书标志
 and a.rkrq between trunc(rq, 'yyyy') 
-and trunc(rq - 1, 'dd') 
+and trunc(rq  1, 'dd') 
 and a.sksx_dm <> '0601'
 union all
-select -sum(a.se) qbsr 
+select sum(a.se) qbsr 
 from hx_ZS.ZS_SRTHS a 
 where a.thrq_1 between trunc(rq, 'yyyy') 
-and trunc(rq - 1, 'dd') 
+and trunc(rq  1, 'dd') 
 and a.tzlx_dm in ('1', '4') 
 and a.ttsjlx_dm <> '01'
 union all
@@ -393,100 +393,100 @@ from HX_zs.zs_mdtkmxb a
 where a.tzlx_dm in ('1', '4') 
 and a.yskm_dm in ('101010151', '101010461') 
 and a.xhrq_1 between trunc(rq, 'yyyy') 
-and trunc(rq - 1, 'dd')
+and trunc(rq  1, 'dd')
 ```
 
-##- 免抵调库明细表
-###- 表名： HX_ZS.ZS_MDTKMXB
-###- 关键字段
+## 免抵调库明细表
+### 表名： HX_ZS.ZS_MDTKMXB
+### 关键字段
 
-#####MDTKSE, --免抵调库税额
+#####MDTKSE, 免抵调库税额
 
-###- 通用条件
+### 通用条件
 
 ``` sql
-WHERE GZRQ_1 >= TO_DATE(‘2016-01-01’, ‘YYYY-MM-DD’) 
-AND GZRQ_1 < TO_DATE(‘2017-01-01’, ‘YYYY-MM-DD’) 
-AND TZLX_DM IN (‘1’, ‘4’) --调账类型代码
+WHERE GZRQ_1 >= TO_DATE(‘20160101’, ‘YYYYMMDD’) 
+AND GZRQ_1 < TO_DATE(‘20170101’, ‘YYYYMMDD’) 
+AND TZLX_DM IN (‘1’, ‘4’) 调账类型代码
 ```
-##- 入库税额的口径
-###- 一、实际入库
+## 入库税额的口径
+### 一、实际入库
 
 ``` sql
-HX_ZS.ZS_JKS 的 SJJE --税收缴款书.实缴金额
+HX_ZS.ZS_JKS 的 SJJE 税收缴款书.实缴金额
 ``` 
-###- 二、净入库
+### 二、净入库
 
-`HX_ZS.ZS_JKS.SJJE-HX_ZS.ZS_SRTHS.SE `
-`--税收缴款书.实缴金额-收入退还书.税额`
+`HX_ZS.ZS_JKS.SJJEHX_ZS.ZS_SRTHS.SE `
+`税收缴款书.实缴金额收入退还书.税额`
 
-###- 三、全口径入库
+### 三、全口径入库
 
-`HX_ZS.ZS_JKS.SJJE-HX_ZS.ZS_SRTHS.SE+HX_ZS.ZS_MDTKMXB.MDTKSE`
-`--税收缴款书.实缴金额-收入退还书.税额+免抵调库税额`
+`HX_ZS.ZS_JKS.SJJEHX_ZS.ZS_SRTHS.SE+HX_ZS.ZS_MDTKMXB.MDTKSE`
+`税收缴款书.实缴金额收入退还书.税额+免抵调库税额`
 
-#- 五、发票
-##- 发票领用表
+# 五、发票
+## 发票领用表
 
 ``` sql
-SELECT * FROM HX_FP.FP_LY;--购票人信息
+SELECT * FROM HX_FP.FP_LY;购票人信息
 ``` 
-##- 发票领用明细表
+## 发票领用明细表
 
 ``` sql
-SELECT * FROM HX_FP.FP_LY_MX;--领用的发票信息
+SELECT * FROM HX_FP.FP_LY_MX;领用的发票信息
 ``` 
-##- 发票代开
-###- 发票开具信息
+## 发票代开
+### 发票开具信息
 
 ``` sql
-SELECT A.DKSQUUID, --代开申请UUID
-A.FPZL_DM, --发票种类代码
-A.FP_DM, --发票代码
-A.FPHM, --发票号码
-A.KPJE, --开票金额
-A.KJRQ --开具日期
+SELECT A.DKSQUUID, 代开申请UUID
+A.FPZL_DM, 发票种类代码
+A.FP_DM, 发票代码
+A.FPHM, 发票号码
+A.KPJE, 开票金额
+A.KJRQ 开具日期
 FROM HX_FP.FP_DK_FPKJXX A;
 ``` 
-###- 发票代开税费明细
+### 发票代开税费明细
 
 ``` sql
-SELECT B.DKSQUUID, --代开申请UUID
-B.ZSXM_DM, --征收项目代码
-B.ZSPM_DM, --征收品目代码
-B.SRZE, --收入总额
-B.YNSFE, --应纳税费额
-B.YBSFE --应补税费额
-FROM HX_FP.FP_DK_SFMX B;--发票代开税费明细
+SELECT B.DKSQUUID, 代开申请UUID
+B.ZSXM_DM, 征收项目代码
+B.ZSPM_DM, 征收品目代码
+B.SRZE, 收入总额
+B.YNSFE, 应纳税费额
+B.YBSFE 应补税费额
+FROM HX_FP.FP_DK_SFMX B;发票代开税费明细
 ``` 
-###- 专票代开信息
+### 专票代开信息
 
 ``` sql
 SELECT * FROM HX_FP.FP_DK_ZZSFP;
 SELECT * FROM HX_FP.FP_DK_ZZSFP_HLMX;
 ``` 
-###- 普票代开信息
+### 普票代开信息
 
 ``` sql
 SELECT * FROM HX_FP.FP_DK_ZZSPTFP;
 SELECT * FROM HX_FP.FP_DK_ZZSPTFP_HLMX;
 ``` 
-#- 六、优惠
-##- 常用数据表
-###- 减免税审批结果
-####- 表名：HX_YH.YH_JMSSPJG
-####- 关键字段
+# 六、优惠
+## 常用数据表
+### 减免税审批结果
+#### 表名：HX_YH.YH_JMSSPJG
+#### 关键字段
 
 ``` 
-JMXMDL_DM, --减免项目大类代码
-JMXMXL_DM, --减免项目小类代码
-JMSSPSX_DM, --减免税审批事项代码
-SSJMXZHZ_DM, --减免性质汇总代码
-JMFS_DM, --减免方式代码
-JMQXQ, --减免期限起
-SJJZRQ, --数据截止日期
+JMXMDL_DM, 减免项目大类代码
+JMXMXL_DM, 减免项目小类代码
+JMSSPSX_DM, 减免税审批事项代码
+SSJMXZHZ_DM, 减免性质汇总代码
+JMFS_DM, 减免方式代码
+JMQXQ, 减免期限起
+SJJZRQ, 数据截止日期
 ``` 
-####- 相关代码表相关代码表
+#### 相关代码表相关代码表
 
 ``` sql
 SELECT * FROM HX_DM_QG.DM_GY_SWSX;
@@ -494,26 +494,26 @@ SELECT * FROM HX_DM_QG.DM_GY_SSJMXZ;
 SELECT * FROM HX_DM_QG.DM_YH_JMFS;
 SELECT * FROM HX_DM_QG.DM_YH_JMXMXL;
 ``` 
-###- 征前减免
-####- 表名：HX_SB.SB_ZQJM
-####- 征前减免与减免税审批结果、申报信息的关联
+### 征前减免
+#### 表名：HX_SB.SB_ZQJM
+#### 征前减免与减免税审批结果、申报信息的关联
 
 ```sql
 SELECT A.JMFS_DM,C.DJXH,C.SBXXUUID,C.SE,D.JMSE
-FROM HX_YH.YH_JMSSPJG A, --减免税审批结果
-HX_SB.SB_ZQJMFB B, --征前减免附表
+FROM HX_YH.YH_JMSSPJG A, 减免税审批结果
+HX_SB.SB_ZQJMFB B, 征前减免附表
 HX_SB.SB_ZQJM C,
 HX_SB.SB_SBXX D
-WHERE A.YHPZUUID = B.JMSPUUID --优惠凭证UUID,减免审批UUID
+WHERE A.YHPZUUID = B.JMSPUUID 优惠凭证UUID,减免审批UUID
 AND B.JMUUID = C.JMUUID
 AND NVL(B.ZFBZ_1, 'N') = 'N'
-AND NVL(A.YXBZ, 'Y') = 'Y'--有效标志
+AND NVL(A.YXBZ, 'Y') = 'Y'有效标志
 AND NVL(A.ZFBZ_1, 'N') = 'N'
 AND C.SBXXUUID = D.SBXXUUID;
 ``` 
-###- 应抵退信息表
-####- 表名：HX_ZS.ZS_YDTXX
-####- 应抵退信息表与减免税审批结果、收入退还书的关联
+### 应抵退信息表
+#### 表名：HX_ZS.ZS_YDTXX
+#### 应抵退信息表与减免税审批结果、收入退还书的关联
 
 ``` sql
 SELECT A.JMFS_DM,B.SE,D.DJXH,D.SE
@@ -523,37 +523,37 @@ HX_ZS.ZS_SRTHS D
 WHERE A.YHPZUUID = B.YHPZUUID
 AND B.YDTUUID = D.YDTUUID
 AND NVL(A.ZFBZ_1,'N') ='N'
-AND NVL(A.YXBZ,'Y')='Y'--有效标志
+AND NVL(A.YXBZ,'Y')='Y'有效标志
 ``` 
-###- 减免税申请审
-####- 审批表表名：HX_YH.YH_JMSSQSPB
-####- 审批明细表表名：HX_YH.YH_JMSSQSPB_MX
-###- 增值税减免税
-####- 免税项目表名：SB_ZZS_FB_ZZSJMSSBMXB_MSXM
-####- 减税项目表名：SB_ZZS_FB_ZZSJMSSBMXB_JSXM
-###- 所得税优惠
-####- 新优惠明细表表名：SB_SDS_JMCZ_14ND_JMSDSYHMX
-####- 旧优惠明细表表名：SB_SDS_JMCZ_ND_FB5_SSYH
-##- 常用语句
-###- 有税收优惠审批
+### 减免税申请审
+#### 审批表表名：HX_YH.YH_JMSSQSPB
+#### 审批明细表表名：HX_YH.YH_JMSSQSPB_MX
+### 增值税减免税
+#### 免税项目表名：SB_ZZS_FB_ZZSJMSSBMXB_MSXM
+#### 减税项目表名：SB_ZZS_FB_ZZSJMSSBMXB_JSXM
+### 所得税优惠
+#### 新优惠明细表表名：SB_SDS_JMCZ_14ND_JMSDSYHMX
+#### 旧优惠明细表表名：SB_SDS_JMCZ_ND_FB5_SSYH
+## 常用语句
+### 有税收优惠审批
 
 ``` sql
 select nsr.nsrmc, 
 nsr.nsrsbh, 
-jg.jmsspsx_dm, --减免税审批事项代码
-dm.swsxmc --税务事项名称
+jg.jmsspsx_dm, 减免税审批事项代码
+dm.swsxmc 税务事项名称
 from GZ_HX_DJ.DJ_NSRXX nsr, 
-gz_hx_yh.yh_jmsspjg jg, --减免税审批结果 
-hx_dm_qg.dm_gy_swsx dm --税务事项代码
+gz_hx_yh.yh_jmsspjg jg, 减免税审批结果 
+hx_dm_qg.dm_gy_swsx dm 税务事项代码
 where nsr.djxh = jg.djxh 
-and jg.jmsspsx_dm = dm.swsx_dm--减免审批事项代码,税务事项代码 
+and jg.jmsspsx_dm = dm.swsx_dm减免审批事项代码,税务事项代码 
 and jg.zfbz_1 <> 'Y' 
 and jg.yxbz = 'Y' 
-and jg.qxbz = 'N' --取消标志
-and jg.jmqxq >= --减免期限起
+and jg.qxbz = 'N' 取消标志
+and jg.jmqxq >= 减免期限起
 and jg.jmqxz <=
 ``` 
-###- 《增值税减免税申报明细表》是否存在“固定资产备案”或“购买税控设备”代码
+### 《增值税减免税申报明细表》是否存在“固定资产备案”或“购买税控设备”代码
 
 ``` sql
 select nsr.nsrmc, 
@@ -561,7 +561,7 @@ nsr.nsrsbh,
 case 
 when exists (select 1 
 from GZ_HX_SB.SB_ZZS_FB_ZZSJMSSBMXB_MSXM 
---增值税减免税申报明细表-免税项目
+增值税减免税申报明细表免税项目
 where hmc in ('0001129924', '0001129914', '0001129917') 
 and sbuuid = sbb.sbuuid
 ) or exists (select 1 
@@ -574,120 +574,120 @@ gdzcskbz
 from GZ_HX_DJ.DJ_NSRXX nsr, 
 GZ_HX_SB.SB_SBB sbb 
 where nsr.djxh = sbb.djxh 
-and sbb.SKSSQZ >= date '2017-04-01' 
-and sbb.SKSSQZ <= date '2017-06-30' 
+and sbb.SKSSQZ >= date '20170401' 
+and sbb.SKSSQZ <= date '20170630' 
 and sbb.zfbz_1 = 'N' 
-and sbb.gzlx_dm_1 in ('1', '5') --更正类型代码
+and sbb.gzlx_dm_1 in ('1', '5') 更正类型代码
 ``` 
 
-###- 查询高新企业减免
+### 查询高新企业减免
 
 ``` sql
 select d.nsrsbh, 
 d.nsrmc, 
 e.swjgmc, 
-b.ynssde, --应纳税所得额
-b.jmsdse, --减、免所得税额
-c.gjzdfcgxjsqy --国家需要重点扶持的高新技术企业
+b.ynssde, 应纳税所得额
+b.jmsdse, 减、免所得税额
+c.gjzdfcgxjsqy 国家需要重点扶持的高新技术企业
 from hx_sb.sb_sbb a, 
-hx_sb.sb_sds_jmcz_14nd_qysdsndnssbzb b, --所得税年度申报表
-hx_sb.sb_sds_jmcz_14nd_jmsdsyhmx c, --减免所得税优惠明细 
+hx_sb.sb_sds_jmcz_14nd_qysdsndnssbzb b, 所得税年度申报表
+hx_sb.sb_sds_jmcz_14nd_jmsdsyhmx c, 减免所得税优惠明细 
 hx_dj.dj_nsrxx d, 
-hx_dm_zdy.dm_gy_swjg e --税务机构代码
+hx_dm_zdy.dm_gy_swjg e 税务机构代码
 where a.sbuuid = b.sbuuid 
 and a.sbuuid = c.sbuuid 
 and a.djxh = d.djxh 
 and d.zgswskfj_dm = e.swjg_dm 
 and a.zfbz_1 = 'N' 
 and a.gzlx_dm_1 in ('1', '5') 
-and a.skssqq = date '2014-01-01' 
-and a.skssqz = date '2014-12-31' 
+and a.skssqq = date '20140101' 
+and a.skssqz = date '20141231' 
 and c.gjzdfcgxjsqy > 0
 ``` 
-#- 七、法制
-##- 税收（规费）违法行为登记：HX_FZ.FZ_SSWFXWDJ
-##- 税务行政处罚决定书：HX_FZ.FZ_SWXZCFJDS
-##- 税务行政处罚决定书（简易）：HX_FZ.FZ_SWXZCFJDS_JY
-##- 税收违法行为行政处罚审查报告（非稽查处罚）：HX_FZ. FZ_SSWFXWXZCFSCBG
-##- 税务行政处罚情况表（稽查处罚）：HX_FZ.FZ_SWXZCFQKB_JCCF
-#- 八、法制、稽查
-##- 常用数据表
-###- hx_fz.fz_sswfxwdj 税收（规费）违法行为登记
+# 七、法制
+## 税收（规费）违法行为登记：HX_FZ.FZ_SSWFXWDJ
+## 税务行政处罚决定书：HX_FZ.FZ_SWXZCFJDS
+## 税务行政处罚决定书（简易）：HX_FZ.FZ_SWXZCFJDS_JY
+## 税收违法行为行政处罚审查报告（非稽查处罚）：HX_FZ. FZ_SSWFXWXZCFSCBG
+## 税务行政处罚情况表（稽查处罚）：HX_FZ.FZ_SWXZCFQKB_JCCF
+# 八、法制、稽查
+## 常用数据表
+### hx_fz.fz_sswfxwdj 税收（规费）违法行为登记
 
 ####主要字段
 
-####[](https://s3-us-west-2.amazonaws.com/notion-static/4782dc81995a45479de115c48cfb953c/Untitled)
+####[](https://s3uswest2.amazonaws.com/notionstatic/4782dc81995a45479de115c48cfb953c/Untitled)
 
 ####作废的话，作废日期不会为空
 
-###- hx_fz.fz_swxzcfjds 税务行政处罚决定书
+### hx_fz.fz_swxzcfjds 税务行政处罚决定书
 ###主要字段
 
-####[](https://s3-us-west-2.amazonaws.com/notion-static/b34a9bcb89704c2c8465716f4edbed84/Untitled)
+####[](https://s3uswest2.amazonaws.com/notionstatic/b34a9bcb89704c2c8465716f4edbed84/Untitled)
 
-##- 稽查案件信息
-###- 表名：HX_JC.JC_AJXX 稽查案件信息
-#- 工作流、综合
-##- 工作流
-###- （一）流程名词介绍
-####- 1.process流程
-####- 2.activity活动，流程中的各个环节
-####- 3.workitem工作项，即待办
-####- 4.mh 门户，金三集成门户
-####- 5.lcslid 流程实例ID，流程实例化后
-####- 6.lcswsx_dm 流程相关联的税务事项
-####- 7.spls 审批历史
-####- 8.flcrw 非流程任务
+## 稽查案件信息
+### 表名：HX_JC.JC_AJXX 稽查案件信息
+# 工作流、综合
+## 工作流
+### （一）流程名词介绍
+#### 1.process流程
+#### 2.activity活动，流程中的各个环节
+#### 3.workitem工作项，即待办
+#### 4.mh 门户，金三集成门户
+#### 5.lcslid 流程实例ID，流程实例化后
+#### 6.lcswsx_dm 流程相关联的税务事项
+#### 7.spls 审批历史
+#### 8.flcrw 非流程任务
 
 #####报验登记纳税人建筑业项目登记、备案最低计税价格、备案最低计税价格(终审不通过)、变更税务登记、车辆购置税申报、大要案情况报告表、发票柜台调拨出库、发票柜台调拨申请、发票库房调拨出库、发票库房调拨申请、更正调库、管户分配、核定计税价格、核定计税价格(终审不通过)、稽查案件审理、稽查案源登记、检举管理、涉税事项内部移送反馈、涉税事项内部移送反馈单、税（费）种认定、税收减免备案、税务事项通知书、外埠纳税人申报查验货物、证件增补发
 
-####- 9.XGSJ 相关数据—个性化的数据
-###- （二）表介绍
-####- 1.流程
-#####- HX_GZLYQ.WR_PROCESS—流程主表
-#####- HX_GZL.GZL_YX_PROCESS—运行流程实例扩展表
-#####- HX_GZLYQ.WR_MHPROCESS—门户流程
-####- 2.待办
-#####- HX_GZLYQ.WR_WORKITEM—工作项
-#####- HX_GZL.GZL_YX_WORKITEM—工作项扩展表，具体到某税务机关某岗位的待办
-#####- HX_GZLYQ.WR_MHWORKITEM—门户工作项，具体到虚拟待办人
-####- 3.活动
-#####- HX_GZLYQ.WR_ACTIVITY—记录环节的前后关系
-####- 4.审批历史
-#####- HX_GZL.GZL_SL_SPLS—审批历史
-#####- HX_GZL.GZL_SLLS_SPLS —结存
-####- 5.非流程
-#####- HX_GZL.GZL_YX_FLCRWZB—工作流非流程任务主表
-#####- HX_GZL.GZL_YX_FLCRWMX—非流程任务代办人员表
-####- 6.流程相关数据
-#####- HX_GZL. GZL_YX_XGSJ — 用流程实例id关联LCSLID
-###- （三）表间关系
+#### 9.XGSJ 相关数据—个性化的数据
+### （二）表介绍
+#### 1.流程
+##### HX_GZLYQ.WR_PROCESS—流程主表
+##### HX_GZL.GZL_YX_PROCESS—运行流程实例扩展表
+##### HX_GZLYQ.WR_MHPROCESS—门户流程
+#### 2.待办
+##### HX_GZLYQ.WR_WORKITEM—工作项
+##### HX_GZL.GZL_YX_WORKITEM—工作项扩展表，具体到某税务机关某岗位的待办
+##### HX_GZLYQ.WR_MHWORKITEM—门户工作项，具体到虚拟待办人
+#### 3.活动
+##### HX_GZLYQ.WR_ACTIVITY—记录环节的前后关系
+#### 4.审批历史
+##### HX_GZL.GZL_SL_SPLS—审批历史
+##### HX_GZL.GZL_SLLS_SPLS —结存
+#### 5.非流程
+##### HX_GZL.GZL_YX_FLCRWZB—工作流非流程任务主表
+##### HX_GZL.GZL_YX_FLCRWMX—非流程任务代办人员表
+#### 6.流程相关数据
+##### HX_GZL. GZL_YX_XGSJ — 用流程实例id关联LCSLID
+### （三）表间关系
 
 ``` sql
 select * from hx_gzlyq.wr_process wp 
 left join hx_gzl.gzl_yx_process gp on wp.id = gp.processinstanceid 
 left join hx_gzlyq.wr_mhprocess wmp on wmp.PROCINSTID = wp.id
---查待办 
+查待办 
 left join hx_gzlyq.wr_workitem ww on ww.PROCINSTID = wp.id left join hx_gzl.gzl_yx_workitem gw on gw.workitemid = ww.id left join hx_gzlyq.wr_mhworkitem wmw on wmw.gzxid = to_char(ww.id)
---查流转 
-left join hx_gzlyq.wr_activity wa on wa.procinstid = wp.id ----查对应的前一环节 
+查流转 
+left join hx_gzlyq.wr_activity wa on wa.procinstid = wp.id 查对应的前一环节 
 left outer join hx_gzlyq.wr_activity previous_wa on previous_wa.id = wa.fromnodes 
---审批历史 
+审批历史 
 left join HX_GZL.GZL_SL_SPLS gs on gs.workitemid = ww.id 
-----审批历史_结存 
+审批历史_结存 
 left outer join HX_GZL.GZL_SLLS_SPLS gss on gss.workitemid = ww.id
 ``` 
 
-###- （四）相关SQL
-####- 1.查待办
-#####- 用lcslid和djxh
-######- 根据业务数据的lcslid查到对应的流程信息
-######- 同一个lcslid对应多条记录时，用纳税人的djxh进一步筛选（e.g 批量核定）
-#####- 用相关数据里的nsrsbh等
-######- 直接使用nsrsbh在相关数据表中查找流程
-#####- 用发起人WR_MHWORKITEM.RWFQR
-#####- 用待办人的WR_MHWORKITEM.XNDBRDM in (swjg_dm||'#'||gw_dm, swjg_dm)
-####- 2.查稽查业务审批过程数据
+### （四）相关SQL
+#### 1.查待办
+##### 用lcslid和djxh
+###### 根据业务数据的lcslid查到对应的流程信息
+###### 同一个lcslid对应多条记录时，用纳税人的djxh进一步筛选（e.g 批量核定）
+##### 用相关数据里的nsrsbh等
+###### 直接使用nsrsbh在相关数据表中查找流程
+##### 用发起人WR_MHWORKITEM.RWFQR
+##### 用待办人的WR_MHWORKITEM.XNDBRDM in (swjg_dm||'#'||gw_dm, swjg_dm)
+#### 2.查稽查业务审批过程数据
 
 ``` sql
 SELECT 
@@ -706,12 +706,12 @@ WHERE JYS.JCAJXXUUID = AJ.JCAJXXUUID
 AND JYS.LCSLID = SP.LCSLID(+) 
 ``` 
 
-##- 综合
-###- （一）简介
+## 综合
+### （一）简介
 
-###- （二）表介绍
-###- （三）相关SQL
-####- 核定定额执行期满定期定额户清册
+### （二）表介绍
+### （三）相关SQL
+#### 核定定额执行期满定期定额户清册
 
 ``` sql
 SELECT * 
@@ -722,7 +722,7 @@ WHERE DEJG.DJXH = NSRXX.DJXH
 AND DEJG.LCSLID = TZSXX.LCSLID(+)
 ``` 
 
-####- 涉税事项内部移送明细清册
+#### 涉税事项内部移送明细清册
 
 ``` sql
 SELECT * 
@@ -733,25 +733,25 @@ WHERE FKB.DJXH = NSR.DJXH(+)
 AND FKB.SSSXNBYSJFKBUUID = QD.SSSXNBYSJFKBUUID(+);
 ``` 
 
-###- （四）表间关系
-####- 1.相关业务与文书主表关联的方法
-#####- 申请不认定一般纳税人
-######- LCSLID和DJXH
-#####- 税务认定资格取消
-######- LCSLID和DJXH
-#####- 一般纳税人认定信息清册
-######- LCSLID和DJXH
-#####- 税收优惠
-######- LCSLID和DJXH
-#####- 稽查类
+### （四）表间关系
+#### 1.相关业务与文书主表关联的方法
+##### 申请不认定一般纳税人
+###### LCSLID和DJXH
+##### 税务认定资格取消
+###### LCSLID和DJXH
+##### 一般纳税人认定信息清册
+###### LCSLID和DJXH
+##### 税收优惠
+###### LCSLID和DJXH
+##### 稽查类
 `GY_WS_WSZB.ywzjuuid = jc_ayxx.jcajxxuuid`
 `GY_WS_WSZB.ywzjuuid = jc_ajxx.jcajxxuuid`
-#####- 简并征期
+##### 简并征期
 `GY_WS_WSZB.YWWSUUID = RD_JBZQRDJGB.uuid`
-#####- 一般纳税人辅导期管理信息
+##### 一般纳税人辅导期管理信息
 `GY_WS_WSZB.YWWSUUID = RD_YBNSRFDQGLSQB.YWPZUUID`
-####- 2.文书无纸化、电子文书对应的数据
+#### 2.文书无纸化、电子文书对应的数据
 
 #####文书主表GY_WS_WSZB的xml流水号XMLLSH字段，在原始凭证数据表hx_yspz.yspz_xmlsjb_new中查
 
-#####[](https://s3-us-west-2.amazonaws.com/notion-static/a812b6f1c15b40b998943e9e1120edf2/Untitled)
+#####[](https://s3uswest2.amazonaws.com/notionstatic/a812b6f1c15b40b998943e9e1120edf2/Untitled)
