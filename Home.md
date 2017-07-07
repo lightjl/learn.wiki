@@ -46,6 +46,9 @@ SELECT * FROM HX_DJ.DJ_BGDJMX;变更登记明细
 SELECT * FROM HX_DJ.DJ_NSRZTBGXXB;纳税人状态变更信息表
 ```
 
+----------
+
+
 # 二、认定
 ## 税（费）种认定信息表
 ### 表名：HX_RD.RD_SFZRDXXB
@@ -83,6 +86,8 @@ AND NSRZGLX_DM IN (‘201’,‘202’,‘203’)  一般纳税人
  404 出口退税企业
 AND NVL(ZFBZ_1,‘N’)=’N‘
 ```
+----------
+
 
 # 三、申报
 ## 常用数据表
@@ -143,12 +148,12 @@ and a.djxh =
 ### 表名：HX_SB. SB_YSBTJ
 ### 关键字段：
 
-#####ZSXM_DM,征收项目代码
-#####ZSPM_DM,征收品目代码
-#####ND, 年度
-#####YF, 月份
-#####不是属期而是申报期
-
+```
+ZSXM_DM,征收项目代码
+ZSPM_DM,征收品目代码
+ND, --年度
+YF, --月份 不是属期而是申报期
+```
 ## 增值税常用申报表
 ### 增值税一般纳税人适用申报表
 
@@ -295,6 +300,10 @@ SELECT * FROM HX_SB.SB_CWBB_XQYKJZZ_XJLLB;
 ``` sql
 SELECT * FROM HX_SB.SB_CWBB_XQYKJZZ_ZCFZB;
 ``` 
+
+----------
+
+
 # 四、征收
 ## 常用数据表
 ### 纳税人应缴税费
@@ -425,6 +434,9 @@ HX_ZS.ZS_JKS 的 SJJE 税收缴款书.实缴金额
 `HX_ZS.ZS_JKS.SJJEHX_ZS.ZS_SRTHS.SE+HX_ZS.ZS_MDTKMXB.MDTKSE`
 `税收缴款书.实缴金额收入退还书.税额+免抵调库税额`
 
+----------
+
+
 # 五、发票
 ## 发票领用表
 
@@ -471,6 +483,10 @@ SELECT * FROM HX_FP.FP_DK_ZZSFP_HLMX;
 SELECT * FROM HX_FP.FP_DK_ZZSPTFP;
 SELECT * FROM HX_FP.FP_DK_ZZSPTFP_HLMX;
 ``` 
+
+----------
+
+
 # 六、优惠
 ## 常用数据表
 ### 减免税审批结果
@@ -610,6 +626,10 @@ and c.gjzdfcgxjsqy > 0
 ## 税务行政处罚决定书（简易）：HX_FZ.FZ_SWXZCFJDS_JY
 ## 税收违法行为行政处罚审查报告（非稽查处罚）：HX_FZ. FZ_SSWFXWXZCFSCBG
 ## 税务行政处罚情况表（稽查处罚）：HX_FZ.FZ_SWXZCFQKB_JCCF
+
+----------
+
+
 # 八、法制、稽查
 ## 常用数据表
 ### hx_fz.fz_sswfxwdj 税收（规费）违法行为登记
@@ -639,7 +659,7 @@ and c.gjzdfcgxjsqy > 0
 #### 7.spls 审批历史
 #### 8.flcrw 非流程任务
 
-#####报验登记纳税人建筑业项目登记、备案最低计税价格、备案最低计税价格(终审不通过)、变更税务登记、车辆购置税申报、大要案情况报告表、发票柜台调拨出库、发票柜台调拨申请、发票库房调拨出库、发票库房调拨申请、更正调库、管户分配、核定计税价格、核定计税价格(终审不通过)、稽查案件审理、稽查案源登记、检举管理、涉税事项内部移送反馈、涉税事项内部移送反馈单、税（费）种认定、税收减免备案、税务事项通知书、外埠纳税人申报查验货物、证件增补发
+报验登记纳税人建筑业项目登记、备案最低计税价格、备案最低计税价格(终审不通过)、变更税务登记、车辆购置税申报、大要案情况报告表、发票柜台调拨出库、发票柜台调拨申请、发票库房调拨出库、发票库房调拨申请、更正调库、管户分配、核定计税价格、核定计税价格(终审不通过)、稽查案件审理、稽查案源登记、检举管理、涉税事项内部移送反馈、涉税事项内部移送反馈单、税（费）种认定、税收减免备案、税务事项通知书、外埠纳税人申报查验货物、证件增补发
 
 #### 9.XGSJ 相关数据—个性化的数据
 ### （二）表介绍
@@ -735,14 +755,14 @@ AND FKB.SSSXNBYSJFKBUUID = QD.SSSXNBYSJFKBUUID(+);
 
 ### （四）表间关系
 #### 1.相关业务与文书主表关联的方法
-##### 申请不认定一般纳税人
-###### LCSLID和DJXH
-##### 税务认定资格取消
-###### LCSLID和DJXH
-##### 一般纳税人认定信息清册
-###### LCSLID和DJXH
-##### 税收优惠
-###### LCSLID和DJXH
+申请不认定一般纳税人
+LCSLID和DJXH
+税务认定资格取消
+LCSLID和DJXH
+一般纳税人认定信息清册
+LCSLID和DJXH
+税收优惠
+LCSLID和DJXH
 ##### 稽查类
 `GY_WS_WSZB.ywzjuuid = jc_ayxx.jcajxxuuid`
 `GY_WS_WSZB.ywzjuuid = jc_ajxx.jcajxxuuid`
@@ -752,6 +772,6 @@ AND FKB.SSSXNBYSJFKBUUID = QD.SSSXNBYSJFKBUUID(+);
 `GY_WS_WSZB.YWWSUUID = RD_YBNSRFDQGLSQB.YWPZUUID`
 #### 2.文书无纸化、电子文书对应的数据
 
-#####文书主表GY_WS_WSZB的xml流水号XMLLSH字段，在原始凭证数据表hx_yspz.yspz_xmlsjb_new中查
+文书主表GY_WS_WSZB的xml流水号XMLLSH字段，在原始凭证数据表hx_yspz.yspz_xmlsjb_new中查
 
-#####[](https://s3uswest2.amazonaws.com/notionstatic/a812b6f1c15b40b998943e9e1120edf2/Untitled)
+![](https://s3uswest2.amazonaws.com/notionstatic/a812b6f1c15b40b998943e9e1120edf2/Untitled)
