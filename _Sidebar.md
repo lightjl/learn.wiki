@@ -16,7 +16,7 @@
 
 >>[8、稽查](https://github.com/lightjl/learn/wiki/核心征管8、稽查)
 
->[防伪税控系统](https://github.com/lightjl/learn/wiki/防伪税控)
+>[防伪税控系统](https://github.com/lightjl/learn/wiki/防伪税控系统)
 
 >[电子底账系统](https://github.com/lightjl/learn/wiki/电子底账系统)
 
