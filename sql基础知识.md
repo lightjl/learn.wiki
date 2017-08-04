@@ -221,6 +221,44 @@ select cast(@score as varchar(5));
 
 对于rownum来说它是oracle系统顺序分配为从查询返回的行的编号，返回的第一行分配的是1，第二行是2，依此类推，这个伪字段可以用于限制查询返回的总行数，而且rownum不能以任何表的名称作为前缀。
 
+## 分析函数over
+
+``` sql
+--drop table tmp_hl_skfp_20170615;
+create table tmp_hl_skfp_20170615 tablespace TS_HX_YSPZ_DATA as
+select a.rz_nsrsbh, a.skdate, a.skyf, b.fpdm, b.fphm, b.se,b.xf_nsrsbh
+  from htjs.rz_skfp_djb@dbl_fwsk_khs a, htjs.rz_fpdkl_mx@dbl_fwsk_khs b
+ where a.skdate >= to_date('2016-01-01', 'yyyy-mm-dd')
+   and a.skdate < to_date('2017-06-01', 'yyyy-mm-dd')
+   and a.fpdm = b.fpdm
+   and a.fphm = b.fphm
+   and b.rz_rgjz_bz = 'N';
+--drop table tmp_hl_skfpnsrxx_20170615;
+create table tmp_hl_skfpnsrxx_20170615 tablespace TS_HX_YSPZ_DATA as
+select a.*,
+       b.djxh,
+       b.nsrmc,
+       substr(c.swjgmc, 1, 2) ds,
+       d.swjg_dm,
+       d.swjgmc
+  from (select a.*, min(a.skdate) OVER(PARTITION BY a.rz_nsrsbh) zxyf
+          from tmp_hl_skfp_20170615 a) a,
+       (select b.djxh,
+               b.nsrsbh,
+               b.shxydm,
+               b.nsrmc,
+               nvl(b.zgswskfj_dm, b.zgswj_dm) swjg_dm
+          from hx_dj.dj_nsrxx b
+         where b.yxbz = 'Y'
+           and b.nsrmc not like '%车购税%'
+           and b.kzztdjlx_dm < '1140') b,
+       hx_dm_zdy.dm_gy_swjg c,
+       hx_dm_zdy.dm_gy_swjg d
+ where (a.rz_nsrsbh = b.nsrsbh or a.rz_nsrsbh = b.shxydm)
+   and c.swjg_dm = substr(b.swjg_dm, 1, 5) || '000000'
+   and d.swjg_dm = b.swjg_dm;
+```
+
 # 临时表
 
 ## Oracle中临时表有两种：
@@ -254,6 +292,14 @@ create global temporary table temp2 on commit preserve rows as select * from jjr
 TRUNCATE TABLE temp2
 drop table temp2
 ```
+
+## tablespace
+
+``` sql
+create table tmp_hl_skfp_20170615 tablespace TS_HX_YSPZ_DATA as
+```
+
+
 # 杂(+)
 
 ## Oracle特有的方法left join
