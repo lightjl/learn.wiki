@@ -83,6 +83,13 @@ HAVING和WHERE的差别 这里有另一种理解方法，WHERE在数据分组前
 
 警告：只能是单列 作为子查询的SELECT语句只能查询单个列。企图检索多个列将返回错误。
 
+由于MaxCompute SQL的WHERE关键字无法与合计函数一起使用，可以采用having字句。
+
+```sql
+SELECT Customer,SUM(OrderPrice) FROM Orders
+GROUP BY Customer
+HAVING SUM(OrderPrice)<2000
+```
 
 ## SUBSTR
 
